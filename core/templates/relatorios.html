@@ -1,0 +1,80 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block nav_relatorios %}active{% endblock %}
+
+{% block title %}Relatórios de Visitas - School DASH{% endblock title %}
+
+{% block content %}
+
+            <header class="header">
+                <h1 class="header-title">Relatórios de Visitas</h1>
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </header>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h2 class="table-title">Relatórios Recentes</h2>
+                    <div class="header-actions">
+                        <button class="btn-action"><i class="fas fa-upload"></i> Exportar</button>
+                        <button class="btn-action"><i class="fas fa-trash-alt"></i> Excluir</button>
+                    </div>
+                </div>
+
+                <div class="table-controls">
+                    <div class="control-item">
+                        <label for="search">Pesquisar:</label>
+                        <input type="text" id="search" class="search-input" placeholder="Buscar relatório...">
+                    </div>
+                    <div class="control-item">
+                        <label for="sort">Ordenar por:</label>
+                        <select id="sort" class="search-input" style="width: 150px;">
+                            <option>Data (Mais Recente)</option>
+                            <option>Nome (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-content">
+                    <div class="table-head">
+                        <div class="col-checkbox"></div>
+                        <div class="col-name">NOME DA ESCOLA</div>
+                        <div class="col-date">DATA DA VISITA</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-checkbox">
+                            <input type="checkbox">
+                        </div>
+                        <div class="col-name">EREM Padre Nilo Coelho</div>
+                        <div class="col-date">21/Setembro/2024</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-checkbox">
+                            <input type="checkbox">
+                        </div>
+                        <div class="col-name">Escola Estadual João Bezerra</div>
+                        <div class="col-date">21/Setembro/2024</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-checkbox">
+                            <input type="checkbox">
+                        </div>
+                        <div class="col-name">ETE Cícero Dias</div>
+                        <div class="col-date">21/Setembro/2024</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div>© 2021 Horizon UI. All Rights Reserved. Made with love by Simmmple!</div>
+                <div>
+                   <a href="#" style="margin: 0 10px;">Licenças</a>
+                    <a href="#" style="margin: 0 10px;">Termos de uso</a>
+                </div>
+            </div>
+{% endblock content %}   

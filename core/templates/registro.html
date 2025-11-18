@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/registro.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+<div class="register-container">
+  <div class="register-left">
+    <div>
+      <h2 class="register-title">Criar Conta</h2>
+      <p class="register-subtitle">Junte-se a nós hoje! Preencha seus dados para começar.</p>
+
+      <form method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+          <ul class="errorlist">
+            {% for field in form %}
+              {% for error in field.errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <div class="form-group">
+          <label for="id_username">Nome de Usuário*</label>
+          <input type="text" name="username" id="id_username" class="form-control" placeholder="Seu nome de usuário" required>
+        </div>
+
+        <div class="form-group">
+          <label for="id_email">Email*</label>
+          <input type="email" name="email" id="id_email" class="form-control" placeholder="seuemail@exemplo.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="id_password">Senha*</label>
+          <input type="password" name="password" id="id_password" class="form-control" placeholder="Mínimo de 8 caracteres" required>
+          <div class="password-hint">Mínimo de 8 caracteres</div>
+        </div>
+
+        <button type="submit" class="btn-register">Registrar</button>
+      </form>
+
+      <div class="login-link">
+        Já tem uma conta?
+        <a href="{% url 'login' %}">Faça login!</a>
+      </div>
+
+      <div class="footer-text">
+        © 2025 School DASH. All Rights Reserved. Made with love by <strong>School</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="register-right">
+    <div class="logo-circle">
+      <div class="logo-icon"></div>
+    </div>
+    <h1 class="brand-title">School DASH</h1>
+    <p class="brand-subtitle">Secretaria da Educação de Esportes</p>
+  </div>
+</div>
+{% endblock content %}
